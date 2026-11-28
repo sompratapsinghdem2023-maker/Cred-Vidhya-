@@ -32,3 +32,5 @@ Open `/demo` and choose an employer or employee perspective. Both use synthetic 
 For the connected journey: download and import the sample CSV in Employer → Payroll import; submit a request in Employee → Explore credit; confirm employment in Employer → Assistance requests; then simulate a repayment in Employee → Repayments and inspect Employer → Repayment administration. Change Rahul’s employment status in the directory to see the continuity alert. Run `pnpm test` for calculation and data workflow tests.
 
 The lender, records and outcomes are fictional. The sandbox is not production-ready: it would require secure backend storage, identity and consent infrastructure, integrations, legal and regulatory review, accessibility and security audits, real partner agreements, and independently validated financial policies before any real-world use. Browser storage can be cleared or modified by the user and is not suitable for personal data.
+
+For the design review, exact validation results, deployment notes and remaining limitations, see [REVIEW.md](./REVIEW.md).
