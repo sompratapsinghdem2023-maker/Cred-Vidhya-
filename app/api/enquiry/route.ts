@@ -1,4 +1,6 @@
 import {NextRequest,NextResponse} from 'next/server';
+import {put} from '@vercel/blob';
+import {randomUUID} from 'node:crypto';
 const hits=new Map<string,number[]>();
 export async function POST(req:NextRequest){
  const origin=req.headers.get('origin'); if(origin && origin!==req.nextUrl.origin)return NextResponse.json({error:'Invalid request origin.'},{status:403});
@@ -7,6 +9,6 @@ export async function POST(req:NextRequest){
  const field=(key:string)=>typeof body[key]==='string'?(body[key] as string).trim():'';const name=field('name'),company=field('company'),role=field('role'),email=field('email'),phone=field('phone'),message=field('message');
  if(field('website'))return NextResponse.json({error:'Unable to submit.'},{status:400});
  if(!name||name.length>100||!company||company.length>150||!['Employer','Lending Partner','Education Partner','Other'].includes(role)||(!email&&!phone)||(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))||(phone&&!/^[+\d\s()-]{7,20}$/.test(phone))||message.length>2000||body.privacy!==true)return NextResponse.json({error:'Please check the form and provide a valid email or phone number.'},{status:400});
- const {RESEND_API_KEY,LEAD_RECIPIENT_EMAIL,LEAD_FROM_EMAIL}=process.env;if(!RESEND_API_KEY||!LEAD_RECIPIENT_EMAIL||!LEAD_FROM_EMAIL)return NextResponse.json({error:'Enquiries are not configured yet. Please try again later.'},{status:503});
- try{const result=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:`Bearer ${RESEND_API_KEY}`,'Content-Type':'application/json'},body:JSON.stringify({from:LEAD_FROM_EMAIL,to:[LEAD_RECIPIENT_EMAIL],subject:'Cred-Vidhya partnership enquiry',text:`Name: ${name}\nCompany: ${company}\nRole: ${role}\nEmail: ${email}\nPhone: ${phone}\nMessage: ${message}`})});if(!result.ok)throw new Error('delivery');return NextResponse.json({ok:true})}catch{return NextResponse.json({error:'We could not send your enquiry. Please try again.'},{status:502})}
+ if(!process.env.BLOB_READ_WRITE_TOKEN)return NextResponse.json({error:'Enquiry storage is not configured yet. Please try again later.'},{status:503});
+ try{await put(`enquiries/${randomUUID()}.json`,JSON.stringify({name,company,role,email,phone,message,privacyAcknowledged:true,receivedAt:new Date().toISOString()}),{access:'private',contentType:'application/json'});return NextResponse.json({ok:true})}catch{return NextResponse.json({error:'We could not save your enquiry. Please try again.'},{status:503})}
 }
