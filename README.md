@@ -34,3 +34,7 @@ For the connected journey: download and import the sample CSV in Employer → Pa
 The lender, records and outcomes are fictional. The sandbox is not production-ready: it would require secure backend storage, identity and consent infrastructure, integrations, legal and regulatory review, accessibility and security audits, real partner agreements, and independently validated financial policies before any real-world use. Browser storage can be cleared or modified by the user and is not suitable for personal data.
 
 For the design review, exact validation results, deployment notes and remaining limitations, see [REVIEW.md](./REVIEW.md).
+
+## Connected product workspace
+
+Open `/workspace` for the newer connected employer and employee experience. The earlier `/demo` remains available. See [AUDIT.md](./AUDIT.md) for the founder walkthrough, observed checks, audit findings, and production dependencies. This is a local synthetic sandbox; it is not a live financial service and must not be used for personal information.
