@@ -26,7 +26,7 @@ This is an independent desk audit of the synthetic product from the perspectives
 ## Observed test results
 
 - `pnpm test`: 16 unit/integration tests pass, including financial calculations, invalid inputs, payroll, consent, decision paths, offer acceptance, repayment, stale-payment guard and employment changes.
-- `pnpm build`: production build succeeds. The `/workspace` route is statically generated; the build reports approximately 130 kB first-load JavaScript for it. This is not a measured mobile performance result.
+- `pnpm build`: production build succeeds. The `/workspace` route is statically generated; the build reports approximately 131 kB first-load JavaScript for it. This is not a measured mobile performance result.
 - `pnpm typecheck`: passes when run after the build. Running it concurrently with `next build` can race against generated `.next/types` files.
 - `pnpm lint`: passes with non-blocking warnings for existing SVG `<img>` usage and the existing anonymous PostCSS export.
 - `pnpm test:e2e`: six Chrome browser tests pass against the production server: onboarding through payroll, application, employer verification, lender assessment, offer and repayment, resignation, invitation/Hindi activation, presentation/reset, consent withdrawal, invalid payroll, refresh persistence, role visibility, route rendering, SVG availability and 390/768/1440-pixel overflow checks. The mobile test covers workspace navigation; it does not replay every journey at each viewport.

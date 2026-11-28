@@ -19,7 +19,8 @@ test('onboarding, payroll, application, verification, offer, repayment and emplo
   await page.getByRole('button',{name:'Submit simulation'}).click();
   await expect(page.getByRole('heading',{name:'Needs employment confirmation'})).toBeVisible();
   await page.getByRole('button',{name:'Employer',exact:true}).click();
-  await page.getByRole('button',{name:'Verification requests'}).click();
+  await page.getByRole('button',{name:/Notifications/}).click();
+  await page.getByText('Application submitted',{exact:true}).locator('..').locator('..').getByRole('button',{name:'Open'}).click();
   await expect(page.getByRole('heading',{name:'Rahul Sharma'})).toBeVisible();
   await page.getByRole('button',{name:'Confirm employment'}).click();
   await page.getByRole('button',{name:'Employee',exact:true}).click();
@@ -74,6 +75,9 @@ test('presentation scenario, alternative amount, consent and reset',async({page}
   page.once('dialog',dialog=>dialog.accept());
   await page.getByRole('button',{name:'Reset',exact:true}).click();
   await expect(page.getByRole('heading',{name:/Built around the work you do/})).toBeVisible();
+  await page.getByRole('button',{name:'Enter employee workspace'}).click();
+  await page.getByRole('button',{name:'Explore financing',exact:true}).click();
+  await expect(page.getByLabel(/Amount/)).toHaveValue('20000');
 });
 
 test('validation, refresh persistence, consent withdrawal and employer privacy',async({page})=>{
