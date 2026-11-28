@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export default function WorkspaceSkeleton({title='Loading your workspace…'}:{title?:string}){return <div className="preview-loading" aria-busy="true"><header><Link className="logo" href="/"><img src="/mark.svg" alt="" width="34" height="34"/>cred-vidhya</Link></header><main><p>{title}</p><div className="skeleton short"/><div className="skeleton"/><div className="skeleton"/></main></div>}

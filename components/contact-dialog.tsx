@@ -1,0 +1,3 @@
+'use client';
+import {useEffect,useRef,useState} from 'react';import ContactForm from './contact';
+export default function ContactDialog(){const [open,setOpen]=useState(false);const ref=useRef<HTMLDialogElement>(null);useEffect(()=>{if(open)ref.current?.showModal();else if(ref.current?.open)ref.current.close()},[open]);return <><button onClick={()=>setOpen(true)}>Contact Us</button><dialog ref={ref} className="contact-dialog" onClose={()=>setOpen(false)}><button className="contact-close" onClick={()=>setOpen(false)} aria-label="Close contact form">×</button><ContactForm/><p>Direct contact details will be available once authorized.</p></dialog></>}
