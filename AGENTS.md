@@ -153,3 +153,7 @@ Explain completed changes in simple language.
 Include instructions for testing each new journey, screenshots where available, observed test results and remaining external dependencies.
 
 The founder should be able to operate the platform independently without understanding the underlying code.
+
+## 13. Product experience standards
+
+Build each screen as a mature financial technology product. Avoid repetitive disclaimers, placeholder records when realistic samples are possible, and customer-facing internal version numbers. Use concise, confident, present-tense language and consistent navigation and branding. Every customer-facing action must work and every journey must have a meaningful completion state. Never fabricate verification, regulated partnerships or transactions. Verify rendered production pages before declaring a deployment successful.
